@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kafen's | Coffee & Matcha</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: #faf8f4;
+    color: #42352c;
+}
+
+header {
+    background: #fff;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px #0000000a;
+}
+
+.logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 30px;
+    color: #674832;
+}
+
+nav a {
+    text-decoration: none;
+    color: #493a30;
+    margin-left: 25px;
+    font-size: 13px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #a77a56;
+}
+
+.cart-button {
+    background: #674832;
+    color: white;
+    padding: 11px 18px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+}
+
+.hero {
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    padding: 70px 10%;
+    background: linear-gradient(90deg, #f1e8dc, #eee2d4);
+    gap: 40px;
+}
+
+.hero-text {
+    flex: 1;
+}
+
+.hero-text small {
+    letter-spacing: 4px;
+    color: #977456;
+}
+
+.hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 65px;
+    line-height: 1.1;
+    margin: 20px 0;
+}
+
+.hero p {
+    line-height: 1.9;
+    max-width: 480px;
+    color: #76665a;
+}
+
+.hero img {
+    width: 43%;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: 180px 180px 10px 10px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 15px 28px;
+    background: #674832;
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-size: 13px;
+    border: none;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #3d2c21;
+}
+
+section {
+    padding: 85px 9%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title small {
+    color: #a27c5d;
+    letter-spacing: 3px;
+}
+
+.section-title h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 40px;
+    margin-top: 10px;
+}
+
+.categories {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.categories button {
+    padding: 11px 22px;
+    border: 1px solid #bca58e;
+    border-radius: 25px;
+    background: transparent;
+    color: #674832;
+    cursor: pointer;
+}
+
+.categories button:hover,
+.categories button.active {
+    background: #674832;
+    color: white;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.product {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: .3s;
+    box-shadow: 0 5px 20px #00000008;
+}
+
+.product:hover {
+    transform: translateY(-6px);
+}
+
+.product img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    background: #eee5db;
+}
+
+.product-info {
+    padding: 20px;
+}
+
+.product-info h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 21px;
+}
+
+.product-info p {
+    font-size: 12px;
+    color: #928276;
+    margin: 9px 0;
+    line-height: 1.6;
+}
+
+.price {
+    color: #805b3d;
+    font-weight: 700;
+    font-size: 17px;
+}
+
+.product-info button {
+    width: 100%;
+    margin-top: 15px;
+    padding: 12px;
+    border: none;
+    background: #674832;
+    color: white;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+.product-info button:hover {
+    background: #3d2c21;
+}
+
+.about {
+    background: #eee5da;
+    display: flex;
+    align-items: center;
+    gap: 55px;
+}
+
+.about img {
+    width: 45%;
+    border-radius: 10px;
+    max-height: 420px;
+    object-fit: cover;
+}
+
+.about-text {
+    flex: 1;
+}
+
+.about h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.about p {
+    line-height: 2;
+    color: #75665a;
+    font-size: 14px;
+}
+
+.benefits {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    text-align: center;
+}
+
+.benefit {
+    padding: 30px;
+}
+
+.benefit span {
+    font-size: 35px;
+}
+
+.benefit h3 {
+    font-family: 'DM Serif Display', serif;
+    margin: 15px 0;
+}
+
+.benefit p {
+    font-size: 13px;
+    color: #89796c;
+    line-height: 1.7;
+}
+
+.contact {
+    background: #674832;
+    color: white;
+    text-align: center;
+}
+
+.contact h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.contact p {
+    line-height: 2;
+    font-size: 14px;
+}
+
+.contact .btn {
+    background: #faf8f4;
+    color: #674832;
+}
+
+footer {
+    background: #30251e;
+    color: #e8ded4;
+    text-align: center;
+    padding: 30px;
+    font-size: 12px;
+    line-height: 2;
+}
+
+/* CARRITO */
+
+.cart-panel {
+    position: fixed;
+    top: 0;
+    right: -420px;
+    width: 380px;
+    max-width: 100%;
+    height: 100vh;
+    background: white;
+    z-index: 200;
+    padding: 30px;
+    box-shadow: -5px 0 20px #0002;
+    transition: .3s;
+    overflow-y: auto;
+}
+
+.cart-panel.open {
+    right: 0;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.cart-header button {
+    border: none;
+    background: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.cart-item {
+    border-bottom: 1px solid #eee;
+    padding: 15px 0;
+    font-size: 13px;
+}
+
+.cart-item button {
+    margin-left: 10px;
+    border: none;
+    color: #a44;
+    background: none;
+    cursor: pointer;
+}
+
+.total {
+    margin-top: 25px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.whatsapp {
+    width: 100%;
+    padding: 15px;
+    background: #674832;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+@media(max-width: 750px) {
+    header {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 0;
+    }
+
+    .hero, .about {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 45px;
+    }
+
+    .hero img, .about img {
+        width: 100%;
+    }
+
+    .benefits {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Kafen's.</div>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#productos">Productos</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+
+    <button class="cart-button" onclick="toggleCart()">
+        🛒 Carrito (<span id="cart-count">0</span>)
+    </button>
+</header>
+
+<!-- INICIO -->
+
+<div class="hero" id="inicio">
+    <div class="hero-text">
+        <small>COFFEE • MATCHA • MOMENTS</small>
+
+        <h1>Un buen café,<br>un mejor momento.</h1>
+
+        <p>
+            En Kafen's creemos que cada taza tiene una historia.
+            Descubre nuestra selección de café, bebidas y productos
+            preparados para acompañar tus mejores momentos.
+        </p>
+
+        <a href="#productos" class="btn">EXPLORAR PRODUCTOS</a>
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=900" alt="Café">
+</div>
+
+<!-- PRODUCTOS -->
+
+<section id="productos">
+
+    <div class="section-title">
+        <small>NUESTRO CATÁLOGO</small>
+        <h2>Descubre nuestros productos</h2>
+    </div>
+
+    <div class="categories">
+        <button class="active" onclick="filterProducts('todos',this)">Todos</button>
+        <button onclick="filterProducts('cafe',this)">Café</button>
+        <button onclick="filterProducts('bebida',this)">Bebidas</button>
+        <button onclick="filterProducts('matcha',this)">Matcha</button>
+    </div>
+
+    <div class="products" id="product-list">
+
+        <!-- CAFÉ EN GRANO Y MOLIDO -->
+
+        <div class="product" data-category="cafe">
+            <img src="https://images.unsplash.com/photo-1559525839-b184a4d698c7?w=600" alt="Café en grano">
+            <div class="product-info">
+                <h3>Café en grano</h3>
+                <p>Presentación de 250 g.</p>
+                <div class="price">$105.00</div>
+                <button onclick="addCart('Café en grano 250 g',105)">Agregar al carrito</button>
+            </div>
+        </div>
+
+        <div class="product" data-category="cafe">
+            <img src="imagenes/bolsaka.png" alt="Café molido">
+            <div class="product-info">
+                <h3>Café molido</h3>
+                <p>Presentación de 250 g.</p>
+                <div class="price">$115.00</div>
+                <button onclick="addCart('Café molido 250 g',115)">Agregar al carrito</button>
+            </div>
+        </div>
+
+        <div class="product" data-category="cafe">
+            <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=600" alt="Café en grano">
+            <div class="product-info">
+                <h3>Café en grano</h3>
+                <p>Presentación de 500 g.</p>
+                <div class="price">$195.00</div>
+                <button onclick="addCart('Café en grano 500 g',195)">Agregar al carrito</button>
+            </div>
+        </div>
+
+        <div class="product" data-category="cafe">
+            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600" alt="Café molido">
+            <div class="product-info">
+                <h3>Café molido</h3>
+                <p>Presentación de 500 g.</p>
+                <div class="price">$205.00</div>
+                <button onclick="addCart('Café molido 500 g',205)">Agregar al carrito</button>
+            </div>
+        </div>
+
+        <div class="product" data-category="cafe">
+            <img src="https://images.unsplash.com/photo-1559525839-b184a4d698c7?w=600" alt="Café en grano">
+            <div class="product-info">
+                <h3>Café en grano</h3>
+                <p>Presentación de 1 kg.</p>
+                <div class="price">$380.00</div>
+                <button onclick="addCart('Café en grano 1 kg',380)">Agregar al carrito</button>
+            </div>
+        </div>
+
+        <div class="product" data-category="cafe">
+            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600" alt="Café molido">
+            <div class="product-info">
+                <h3>Café molido</h3>
+                <p>Presentación de 1 kg.</p>
+                <div class="price">$400.00</div>
+                <button onclick="addCart('Café molido 1 kg',400)">Agregar al carrito</button>
+            </div>
+        </div>
+
+        <!-- BEBIDAS CALIENTES -->
+
+        <div class="product" data-category="bebida">
+            <img src="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=600" alt="Espresso doble">
+            <div class="product-info">
+                <h3>Espresso doble</h3>
+                <p>Doble porción de espresso.</p>
+                <div class="price">$45.00</div>
+                <button onclick="addCart('Espresso doble',45)">Agregar al carrito</button>
+            </div>
+        </div>
+
+        <div class="product" data-category="bebida">
+            <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?w=600" alt="Americano">
+            <div class="product-info">
+                <h3>Americano</h3>
+                <p>Espresso con agua caliente.</p>
+                <div class="price">$45.00</div>
+                <button onclick="addCart('Americano caliente',45)">Agregar al carrito</button>
+            </div>
+        </div>
+
+        <div class="product" data-category="bebida">
+            <img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?w=600" alt="Cappuccino">
+            <div class="product-info">
+                <h3>Cappuccino</h3>
+                <p>Espresso, leche y espuma cremosa.</p>
+                <div class="price">$60.00</div>
+                <button onclick="addCart('Cappuccino',60)">Agregar al carrito</button>
+            </div>
+        </div>
+
+        <div class="product" data-category="bebida">
+            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600" alt="Latte">
+            <div class="product-info">
+                <h3>Latte</h3>
+                <p>Espresso con leche cremosa.</p>
+                <div class="price">$65.00</div>
+                <button onclick="addCart('Latte',65)">Agregar al carrito</button>
+            </div>
+        </div>
+
+        <div class="product" data-category="bebida">
+            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600" alt="Latte de vainilla">
+            <div class="product-info">
+                <h3>Latte de vainilla</h3>
+                <p>Latte con un toque de vainilla.</p>
+                <div class="price">$75.00</div>
+                <button onclick="addCart('Latte de vainilla',75)">Agregar al carrito</button>
+            </div>
+        </div>
+
+        <div class="product" data-category="bebida">
+            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600" alt="Latte de caramelo">
+            <div class="product-info">
+                <h3>Latte de caramelo</h3>
+                <p>Latte con sabor a caramelo.</p>
+                <div class="price">$75.00</div>
+                <button onclick="addCart('Latte de caramelo',75)">Agregar al carrito</button>
+            </div>
+        </div>
+
+        <div class="product" data-category="bebida">
+            <img src="https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?w=600" alt="Mocha">
+            <div class="product-info">
+                <h3>Mocha</h3>
+                <p>Combinación de café y chocolate.</p>
+                <div class="price">$80.00</div>
+                <button onclick="addCart('Mocha',80)">Agregar al carrito</button>
+            </div>
+        </div>
+
+        <div class="product" data-category="bebida">
+            <img src="https://images.unsplash.com/photo-1542990253-0b8be7e9e4b8?w=600" alt="Chocolate">
+            <div class="product-info">
+                <h3>Chocolate</h3>
+                <p>Bebida caliente de chocolate.</p>
+                <div class="price">$65.00</div>
+                <button onclick="addCart('Chocolate caliente',65)">Agregar al carrito</button>
+            </div>
+        </div>
+
+        <!-- BEBIDAS FRÍAS -->
+
+        <div class="product" data-category="bebida">
+            <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=600" alt="Americano frío">
+            <div class="product-info">
+                <h3>Americano frío</h3>
+                <p>Americano con hielo. 16 oz.</p>
+                <div class="price">$55.00</div>
+                <button onclick="addCart('Americano frío 16 oz',55)">Agregar al carrito</button>
+            </div>
+        </div>
+
+        <div class="product" data-category="bebida">
+            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600" alt="Iced Latte">
+            <div class="product-info">
+                <h3>Iced Latte</h3>
+                <p>Latte frío con hielo. 16 oz.</p>
+                <div class="price">$70.00</div>
+                <button onclick="addCart('Iced Latte 16 oz',70)">Agregar al carrito</button>
+            </div>
+        </div>
+
+        <div class="product" data-category="bebida">
+            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600" alt="Iced Latte vainilla">
+            <div class="product-info">
+                <h3>Iced Latte vainilla</h3>
+                <p>Latte frío con vainilla. 16 oz.</p>
+                <div class="price">$80.00</div>
+                <button onclick="addCart('Iced Latte vainilla 16 oz',80)">Agregar al carrito</button>
+            </div>
+        </div>
+
+        <div class="product" data-category="bebida">
+            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600" alt="Iced Latte caramelo">
+            <div class="product-info">
+                <h3>Iced Latte de caramelo</h3>
+                <p>Latte frío con caramelo. 16 oz.</p>
+                <div class="price">$80.00</div>
+                <button onclick="addCart('Iced Latte de caramelo 16 oz',80)">Agregar al carrito</button>
+            </div>
+        </div>
+
+        <div class="product" data-category="bebida">
+            <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=600" alt="Iced Mocha">
+            <div class="product-info">
+                <h3>Iced Mocha</h3>
+                <p>Café frío con chocolate. 16 oz.</p>
+                <div class="price">$85.00</div>
+                <button onclick="addCart('Iced Mocha 16 oz',85)">Agregar al carrito</button>
+            </div>
+        </div>
+
+        <div class="product" data-category="bebida">
+            <img src="https://images.unsplash.com/photo-1542990253-0b8be7e9e4b8?w=600" alt="Iced Chocolate">
+            <div class="product-info">
+                <h3>Iced Chocolate</h3>
+                <p>Chocolate frío con hielo. 16 oz.</p>
+                <div class="price">$70.00</div>
+                <button onclick="addCart('Iced Chocolate 16 oz',70)">Agregar al carrito</button>
+            </div>
+        </div>
+
+        <!-- MATCHA -->
+
+        <div class="product" data-category="matcha">
+            <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=600" alt="Matcha latte">
+            <div class="product-info">
+                <h3>Matcha latte</h3>
+                <p>Matcha preparado con leche.</p>
+                <div class="price">$80.00</div>
+                <button onclick="addCart('Matcha latte caliente',80)">Agregar al carrito</button>
+            </div>
+        </div>
+
+        <div class="product" data-category="matcha">
+            <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=600" alt="Matcha vainilla caliente">
+            <div class="product-info">
+                <h3>Matcha vainilla caliente</h3>
+                <p>Matcha con un toque de vainilla.</p>
+                <div class="price">$85.00</div>
+                <button onclick="addCart('Matcha vainilla caliente',85)">Agregar al carrito</button>
+            </div>
+        </div>
+
+        <div class="product" data-category="matcha">
+            <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=600" alt="Iced Matcha latte">
+            <div class="product-info">
+                <h3>Iced Matcha latte</h3>
+                <p>Matcha frío con leche y hielo. 16 oz.</p>
+                <div class="price">$85.00</div>
+                <button onclick="addCart('Iced Matcha latte 16 oz',85)">Agregar al carrito</button>
+            </div>
+        </div>
+
+        <div class="product" data-category="matcha">
+            <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=600" alt="Iced Matcha vainilla">
+            <div class="product-info">
+                <h3>Iced Matcha vainilla</h3>
+                <p>Matcha frío con vainilla. 16 oz.</p>
+                <div class="price">$90.00</div>
+                <button onclick="addCart('Iced Matcha vainilla 16 oz',90)">Agregar al carrito</button>
+            </div>
+        </div>
+
+        <div class="product" data-category="bebida">
+            <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=600" alt="Frappe de café">
+            <div class="product-info">
+                <h3>Frappe de café</h3>
+                <p>Bebida fría de café preparada con hielo.</p>
+                <div class="price">$85.00</div>
+                <button onclick="addCart('Frappe de café 16 oz',85)">Agregar al carrito</button>
+            </div>
+        </div>
+
+        <div class="product" data-category="bebida">
+            <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=600" alt="Frappe de chocolate">
+            <div class="product-info">
+                <h3>Frappe de chocolate</h3>
+                <p>Bebida fría de chocolate.</p>
+                <div class="price">$85.00</div>
+                <button onclick="addCart('Frappe de chocolate 16 oz',85)">Agregar al carrito</button>
+            </div>
+        </div>
+
+        <div class="product" data-category="matcha">
+            <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=600" alt="Frappe Matcha">
+            <div class="product-info">
+                <h3>Frappe Matcha</h3>
+                <p>Matcha preparado en una bebida fría.</p>
+                <div class="price">$90.00</div>
+                <button onclick="addCart('Frappe Matcha 16 oz',90)">Agregar al carrito</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- NOSOTROS -->
+
+<section class="about" id="nosotros">
+
+    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900" alt="Preparación de café">
+
+    <div class="about-text">
+        <small>CONOCE NUESTRA HISTORIA</small>
+        <h2>Más que una cafetería.</h2>
+
+        <p>
+            Kafen's nace con la idea de ofrecer una experiencia
+            alrededor del café. Somos una cafetería y distribuidora
+            que busca brindar productos de calidad, creando un espacio
+            donde las personas puedan disfrutar de bebidas deliciosas
+            y adquirir café para preparar en casa.
+        </p>
+
+        <p>
+            Nuestro objetivo es compartir el gusto por el café,
+            ofreciendo variedad, calidad y una atención cercana
+            a cada uno de nuestros clientes.
+        </p>
+    </div>
+
+</section>
+
+<!-- BENEFICIOS -->
+
+<section>
+    <div class="section-title">
+        <small>¿POR QUÉ KAFEN'S?</small>
+        <h2>Una experiencia para disfrutar</h2>
+    </div>
+
+    <div class="benefits">
+
+        <div class="benefit">
+            <span>☕</span>
+            <h3>Calidad</h3>
+            <p>Seleccionamos productos para ofrecer una experiencia deliciosa.</p>
+        </div>
+
+        <div class="benefit">
+            <span>♡</span>
+            <h3>Variedad</h3>
+            <p>Contamos con café en diferentes presentaciones y bebidas.</p>
+        </div>
+
+        <div class="benefit">
+            <span>✿</span>
+            <h3>Experiencia</h3>
+            <p>Un espacio pensado para disfrutar cada momento.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACTO -->
+
+<section class="contact" id="contacto">
+    <h2>¿Se te antojó algo?</h2>
+
+    <p>
+        Nos encantaría atenderte.<br>
+        Visítanos o realiza tu pedido.
+    </p>
+
+    <p style="margin-top:20px">
+        Ensenada, Baja California<br>
+        Instagram: @kafens<br>
+        Correo: contacto@kafens.com
+    </p>
+
+    <a href="https://www.instagram.com/" class="btn">VISÍTANOS EN INSTAGRAM</a>
+</section>
+
+<footer>
+    <h2 style="font-family:'DM Serif Display';font-size:25px">Kafen's.</h2>
+    Coffee, matcha & moments.<br>
+    © 2026 Kafen's. Todos los derechos reservados.
+</footer>
+
+<!-- CARRITO -->
+
+<div class="cart-panel" id="cart">
+
+    <div class="cart-header">
+        <h2>Tu carrito 🛒</h2>
+        <button onclick="toggleCart()">×</button>
+    </div>
+
+    <div id="cart-items">
+        Tu carrito está vacío.
+    </div>
+
+    <div class="total">
+        Total: $<span id="cart-total">0.00</span>
+    </div>
+
+    <button class="whatsapp" onclick="sendOrder()">
+        Realizar pedido por WhatsApp
+    </button>
+
+</div>
+
+<script>
+
+let cart = [];
+
+function addCart(name, price) {
+
+    let product = cart.find(item => item.name === name);
+
+    if(product) {
+        product.quantity++;
+    } else {
+        cart.push({
+            name: name,
+            price: price,
+            quantity: 1
+        });
+    }
+
+    updateCart();
+    document.getElementById('cart').classList.add('open');
+}
+
+function updateCart() {
+
+    let container = document.getElementById('cart-items');
+    let total = 0;
+    let count = 0;
+
+    container.innerHTML = '';
+
+    cart.forEach((item, index) => {
+
+        total += item.price * item.quantity;
+        count += item.quantity;
+
+        container.innerHTML += `
+            <div class="cart-item">
+                <strong>${item.name}</strong><br>
+                $${item.price.toFixed(2)} x ${item.quantity}
+
+                <button onclick="removeItem(${index})">Eliminar</button>
+            </div>
+        `;
+    });
+
+    if(cart.length === 0) {
+        container.innerHTML = 'Tu carrito está vacío.';
+    }
+
+    document.getElementById('cart-total').textContent = total.toFixed(2);
+    document.getElementById('cart-count').textContent = count;
+}
+
+function removeItem(index) {
+    cart.splice(index, 1);
+    updateCart();
+}
+
+function toggleCart() {
+    document.getElementById('cart').classList.toggle('open');
+}
+
+function filterProducts(category, button) {
+
+    document.querySelectorAll('.categories button').forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    button.classList.add('active');
+
+    document.querySelectorAll('.product').forEach(product => {
+
+        if(category === 'todos' || product.dataset.category === category) {
+            product.style.display = 'block';
+        } else {
+            product.style.display = 'none';
+        }
+
+    });
+}
+
+function sendOrder() {
+
+    if(cart.length === 0) {
+        alert('Agrega productos antes de realizar tu pedido.');
+        return;
+    }
+
+    let message = 'Hola, quiero realizar un pedido en Kafen’s:\n\n';
+    let total = 0;
+
+    cart.forEach(item => {
+        message += `${item.quantity}x ${item.name} - $${(item.price * item.quantity).toFixed(2)}\n`;
+        total += item.price * item.quantity;
+    });
+
+    message += `\nTotal: $${total.toFixed(2)}`;
+
+    // CAMBIA EL NUMERO POR EL WHATSAPP DE KAFEN'S
+    let phone = '526461234567';
+
+    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank');
+}
+
+</script>
+
+</body>
+</html>
